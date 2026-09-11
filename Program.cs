@@ -4,6 +4,7 @@ using SMS.App.Repositories;
 using SMS.App.Services;
 using SMS.App.UI;
 
+
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 Console.Title = "Preston University — Student Management System";
 Console.Clear();
@@ -19,6 +20,15 @@ var dbHelper = new DatabaseHelper(config);
 var studentRepo = new StudentRepository(dbHelper);
 var studentService = new StudentService(studentRepo);
 var studentMenu = new StudentMenu(studentService);
+var courseRepo = new CourseRepository(dbHelper);
+var courseService = new CourseService(courseRepo);
+var courseMenu = new CourseMenu(courseService);
+var enrollRepo = new EnrollmentRepository(dbHelper);
+var enrollService = new EnrollmentService(enrollRepo, studentRepo, courseRepo);
+var enrollMenu = new EnrollmentMenu(enrollService);
+var gradeRepo = new GradeRepository(dbHelper);
+var gradeService = new GradeService(gradeRepo, studentRepo, enrollRepo, courseRepo);
+var gradeMenu = new GradeMenu(gradeService);
 
 // ═══════════════════════════════════════════════════════════════
 //  HEADER
@@ -115,22 +125,13 @@ while (true)
             await studentMenu.ShowAsync();
             break;
         case '2':
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine("\n  → Course Management  [Coming Soon]");
-            Console.ResetColor();
-            await Task.Delay(1500);
+            await courseMenu.ShowAsync();
             break;
         case '3':
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine("\n  → Enrollment         [Coming Soon]");
-            Console.ResetColor();
-            await Task.Delay(1500);
+            await enrollMenu.ShowAsync();
             break;
         case '4':
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine("\n  → Grade Management   [Coming Soon]");
-            Console.ResetColor();
-            await Task.Delay(1500);
+            await gradeMenu.ShowAsync();
             break;
         case '5':
             Console.ForegroundColor = ConsoleColor.Yellow;
