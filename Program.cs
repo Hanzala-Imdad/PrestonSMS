@@ -29,6 +29,9 @@ var enrollMenu = new EnrollmentMenu(enrollService);
 var gradeRepo = new GradeRepository(dbHelper);
 var gradeService = new GradeService(gradeRepo, studentRepo, enrollRepo, courseRepo);
 var gradeMenu = new GradeMenu(gradeService);
+var reportRepo = new ReportRepository(dbHelper);
+var reportService = new ReportService(reportRepo);
+var reportMenu = new ReportMenu(reportService);
 
 // ═══════════════════════════════════════════════════════════════
 //  HEADER
@@ -134,10 +137,7 @@ while (true)
             await gradeMenu.ShowAsync();
             break;
         case '5':
-            Console.ForegroundColor = ConsoleColor.Yellow;
-            Console.WriteLine("\n  → Reports            [Coming Soon]");
-            Console.ResetColor();
-            await Task.Delay(1500);
+            await reportMenu.ShowAsync();
             break;
         case '0':
             Console.Clear();
